@@ -1,0 +1,13 @@
+<?php
+require_once __DIR__ . '/BaseViewModel.php';
+class OrderViewModel extends BaseViewModel {
+    private object $customers; private object $products;
+    public function __construct(object $model,object $customers,object $products){parent::__construct($model,'orders','Pesanan','order');$this->customers=$customers;$this->products=$products;}
+    private function options(object $model,string $label,int $selected=0):string{$out='';foreach($model->all() as $r)$out.='<option value="'.$r['id'].'" '.((int)$r['id']===$selected?'selected':'').'>'.$this->e($r[$label]).'</option>';return $out;}
+    public function handle(string $action,array $input,int $id=0):string{
+        $message='';if($action==='save'&&$_SERVER['REQUEST_METHOD']==='POST'){$d=['customer_id'=>(int)($input['customer_id']??0),'product_id'=>(int)($input['product_id']??0),'quantity'=>(int)($input['quantity']??1),'order_date'=>$input['order_date']??date('Y-m-d'),'status'=>$input['status']??'Pending'];if(!$d['customer_id']||!$d['product_id']||$d['quantity']<1||!in_array($d['status'],['Pending','Diproses','Selesai','Dibatalkan'],true))$message='Lengkapi data pesanan dengan benar.';else{$id?$this->model->update($id,$d):$this->model->create($d);header('Location: index.php?entity=orders&message='.urlencode('Pesanan berhasil disimpan.'));exit;}}
+        if($action==='delete'&&$id){$this->model->delete($id);$message='Pesanan berhasil dihapus.';}
+        if($action==='form'){$r=$id?$this->model->find($id):['customer_id'=>0,'product_id'=>0,'quantity'=>1,'order_date'=>date('Y-m-d'),'status'=>'Pending'];$statuses='';foreach(['Pending','Diproses','Selesai','Dibatalkan'] as $s)$statuses.='<option '.(($r['status']??'')===$s?'selected':'').' value="'.$s.'">'.$s.'</option>';return $this->layout($this->renderTemplate('order_form.html',['form_title'=>$id?'Edit Pesanan':'Tambah Pesanan','id'=>$id,'customer_options'=>$this->options($this->customers,'name',(int)$r['customer_id']),'product_options'=>$this->options($this->products,'name',(int)$r['product_id']),'quantity'=>$this->e($r['quantity']),'order_date'=>$this->e($r['order_date']),'status_options'=>$statuses]),$message);}
+        $rows='';foreach($this->model->allDetailed() as $r)$rows.=$this->renderTemplate('order_row.html',['id'=>$r['id'],'customer'=>$this->e($r['customer_name']),'product'=>$this->e($r['product_name']),'quantity'=>$r['quantity'],'total'=>number_format((float)$r['product_price']*(int)$r['quantity'],0,',','.'),'date'=>$this->e($r['order_date']),'status'=>$this->e($r['status'])]);return $this->layout($this->renderTemplate('order_list.html',['rows'=>$rows?:'<tr><td colspan="8" class="empty">Belum ada pesanan.</td></tr>']),$message?:($input['message']??''));
+    }
+}

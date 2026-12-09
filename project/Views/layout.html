@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{page_title}} | Sweetcrumb Bakery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="index.php"><span class="brand-mark">s</span><span>sweetcrumb<small>BAKERY STUDIO</small></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav>
+      <a class="nav-link {{dashboard_active}}" href="index.php"><span>⌂</span> Overview</a>
+      <a class="nav-link {{categories_active}}" href="index.php?entity=categories"><span>▦</span> Kategori</a>
+      <a class="nav-link {{products_active}}" href="index.php?entity=products"><span>♧</span> Produk</a>
+      <a class="nav-link {{customers_active}}" href="index.php?entity=customers"><span>♙</span> Pelanggan</a>
+      <a class="nav-link {{orders_active}}" href="index.php?entity=orders"><span>▤</span> Pesanan</a>
+    </nav>
+    <div class="sidebar-note"><span>✦ Freshly baked</span><p>Small batches, big happiness.</p></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><p class="eyebrow">SWEETCRUMB BAKERY / MANAGEMENT</p><h1>{{page_title}}</h1></div><div class="profile"><span class="profile-dot">S</span><span>Store Admin</span></div></header>
+    <div class="page-body">{{message}}{{content}}</div>
+    <footer>Sweetcrumb Bakery <span>·</span> Made with care, baked with love.</footer>
+  </main>
+</div>
+</body></html>
